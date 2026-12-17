@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>도트 점집 · 오늘의 운세</title>
+  <meta name="description" content="수정구슬을 눌러 오늘의 운세를 확인하는 도트 감성 미니 게임" />
+  <meta name="theme-color" content="#1a1033" />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 8'%3E%3Crect width='8' height='8' fill='%231a1033'/%3E%3Cpath d='M3 1h2v1h1v1h1v2H6v1H5v1H3V6H2V5H1V3h1V2h1z' fill='%235ec8ff'/%3E%3Cpath d='M3 2h1v1H3z' fill='%23fff'/%3E%3C/svg%3E" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/galmuri@latest/dist/galmuri.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <header class="top">
+      <h1 class="logo">도트 점집</h1>
+      <p class="tagline">✦ 오늘의 운세 ✦</p>
+      <button id="mute" class="icon-btn" aria-label="소리 켜기/끄기" title="소리">♪</button>
+    </header>
+
+    <section class="stage">
+      <canvas id="scene" width="160" height="100" aria-label="수정구슬이 놓인 점집 테이블"></canvas>
+    </section>
+
+    <section id="gowrap" class="gowrap">
+      <button id="go" class="btn big">✦ 구슬 만지기 ✦</button>
+      <p id="hint" class="hint">클릭하거나 스페이스바를 눌러도 돼요</p>
+    </section>
+
+    <section id="form" class="panel">
+      <div class="field">
+        <label for="nick">별명 <small>(선택)</small></label>
+        <input id="nick" type="text" maxlength="12" placeholder="용사님" autocomplete="off" />
+      </div>
+      <div class="field">
+        <label for="birth">생일 <small>(선택 · 별자리 확인)</small></label>
+        <input id="birth" type="date" />
+      </div>
+    </section>
+
+    <section id="result" class="result" hidden>
+      <div class="panel rank-panel">
+        <p id="r-greet" class="greet"></p>
+        <p id="r-rank" class="rank"></p>
+        <div id="r-stars" class="stars"></div>
+        <p id="r-msg" class="msg"></p>
+      </div>
+
+      <div class="panel">
+        <h2 class="h2">분야별 운세</h2>
+        <ul id="r-cats" class="cats"></ul>
+      </div>
+
+      <div class="panel lucky">
+        <h2 class="h2">행운 아이템</h2>
+        <div class="lucky-grid">
+          <div><span class="k">행운의 색</span><span class="v"><i id="r-swatch" class="swatch"></i><b id="r-color"></b></span></div>
+          <div><span class="k">행운의 숫자</span><span class="v"><b id="r-num" class="pf"></b></span></div>
+          <div><span class="k">행운의 물건</span><span class="v"><b id="r-item"></b></span></div>
+          <div><span class="k">오늘의 별자리</span><span class="v"><b id="r-sign"></b></span></div>
+        </div>
+      </div>
+
+      <div class="panel stats">
+        <h2 class="h2">오늘의 점집 현황</h2>
+        <p id="r-stats" class="stat-line">불러오는 중…</p>
+      </div>
+
+      <div class="actions">
+        <button id="share" class="btn ghost">운세 공유하기</button>
+      </div>
+      <p id="r-next" class="next"></p>
+    </section>
+
+    <footer class="foot">© 도트 점집 · 재미로 보는 운세입니다</footer>
+  </main>
+
+  <script src="config.js"></script>
+  <script type="module" src="app.js"></script>
+</body>
+</html>

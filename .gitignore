@@ -1,0 +1,6 @@
+my-home/
+.vercel/
+node_modules/
+supabase/.temp/
+.env*
+.DS_Store
