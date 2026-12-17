@@ -334,7 +334,7 @@ function reveal() {
     flash = 1; burst(70); sfxReveal(res.score);
     busy = false;
     render(res);
-    logDraw(res);
+    logDraw(res).then(loadStats);
   }, 1300);
 }
 cv.addEventListener("pointerdown", reveal);
